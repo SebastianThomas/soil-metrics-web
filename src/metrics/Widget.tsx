@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react"
 import { LChart, BChart } from './Charts.tsx'
 import "../App.css"
-import ClipLoader from "react-spinners/ClipLoader";
+import { ClipLoader } from "react-spinners";
 import './Widget.css'
 import "../App.css"
 

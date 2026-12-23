@@ -1,9 +1,14 @@
 //import * as React from 'react';
 import '../App.css';
-import maplibregl, { MapMouseEvent } from "maplibre-gl";
+import * as maplibregl from "maplibre-gl";
+import type { MapMouseEvent } from "maplibre-gl";
 import React, { useState, useEffect, useRef } from "react";
 import Map, { MapEvent, MapLayerMouseEvent } from 'react-map-gl/maplibre';
 import "maplibre-gl/dist/maplibre-gl.css";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+
+// Without this the bundled map cannot find its worker and stays empty.
+maplibregl.setWorkerUrl(workerUrl);
 
 
 

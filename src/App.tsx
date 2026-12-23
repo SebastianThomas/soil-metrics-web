@@ -25,7 +25,8 @@ function App() {
         for (let elem of json) {
           let prod: string = elem['product'];
           let time = elem['time'];
-          let data = elem['data'];
+          // Some products send [value]; recharts 3 reads an array as a range and draws nothing.
+          const data = Array.isArray(elem['data']) ? elem['data'][0] : elem['data'];
 
           if(data != null) {
             if(!nwMap.has(prod)) {
